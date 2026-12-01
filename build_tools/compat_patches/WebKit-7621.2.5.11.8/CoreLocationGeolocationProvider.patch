@@ -1,0 +1,13 @@
+diff --git a/Source/WebCore/platform/cocoa/CoreLocationGeolocationProvider.mm b/Source/WebCore/platform/cocoa/CoreLocationGeolocationProvider.mm
+index abc4fcabacd4..fb0aa122b631 100644
+--- a/Source/WebCore/platform/cocoa/CoreLocationGeolocationProvider.mm
++++ b/Source/WebCore/platform/cocoa/CoreLocationGeolocationProvider.mm
+@@ -114,7 +114,7 @@ SOFT_LINK_CONSTANT(CoreLocation, kCLLocationAccuracyHundredMeters, double)
+             _client->geolocationAuthorizationDenied(_websiteIdentifier);
+             break;
+         case kCLAuthorizationStatusAuthorizedAlways:
+-#if HAVE(CORE_LOCATION_AUTHORIZED_WHEN_IN_USE)
++#if HAVE(CORE_LOCATION_AUTHORIZED_WHEN_IN_USE) && !(PLATFORM(MAC) && !USE(APPLE_INTERNAL_SDK)) // local build-compat: API_UNAVAILABLE(macos) in the public SDK
+         case kCLAuthorizationStatusAuthorizedWhenInUse:
+ #endif
+             _isWaitingForAuthorization = NO;

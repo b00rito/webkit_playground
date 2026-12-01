@@ -1,0 +1,13 @@
+diff --git a/Source/WebCore/platform/graphics/avfoundation/objc/LocalSampleBufferDisplayLayer.mm b/Source/WebCore/platform/graphics/avfoundation/objc/LocalSampleBufferDisplayLayer.mm
+index a6d31bd5e24b..3bc4bdb2924b 100644
+--- a/Source/WebCore/platform/graphics/avfoundation/objc/LocalSampleBufferDisplayLayer.mm
++++ b/Source/WebCore/platform/graphics/avfoundation/objc/LocalSampleBufferDisplayLayer.mm
+@@ -406,7 +406,7 @@ ALLOW_DEPRECATED_DECLARATIONS_BEGIN
+     [m_sampleBufferDisplayLayer enqueueSampleBuffer:sampleBuffer.get()];
+ ALLOW_DEPRECATED_DECLARATIONS_END
+
+-#if !RELEASE_LOG_DISABLED
++#if !RELEASE_LOG_DISABLED && !(PLATFORM(MAC) && !USE(APPLE_INTERNAL_SDK)) // local build-compat: video metrics are API_UNAVAILABLE(macos) in the public SDK
+     constexpr size_t frameCountPerLog = 1800; // log every minute at 30 fps
+     if (!(m_frameRateMonitor.frameCount() % frameCountPerLog)) {
+         if (auto* metrics = [m_sampleBufferDisplayLayer videoPerformanceMetrics])

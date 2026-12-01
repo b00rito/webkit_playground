@@ -1,0 +1,13 @@
+diff --git a/Source/WebCore/platform/graphics/avfoundation/objc/MediaPlayerPrivateAVFoundationObjC.mm b/Source/WebCore/platform/graphics/avfoundation/objc/MediaPlayerPrivateAVFoundationObjC.mm
+index 2e54f1746cde..7789af00471c 100644
+--- a/Source/WebCore/platform/graphics/avfoundation/objc/MediaPlayerPrivateAVFoundationObjC.mm
++++ b/Source/WebCore/platform/graphics/avfoundation/objc/MediaPlayerPrivateAVFoundationObjC.mm
+@@ -3894,7 +3894,7 @@ std::optional<VideoPlaybackQualityMetrics> MediaPlayerPrivateAVFoundationObjC::v
+     if (!videoLayer)
+         return std::nullopt;
+
+-#if PLATFORM(WATCHOS)
++#if PLATFORM(WATCHOS) || (PLATFORM(MAC) && !USE(APPLE_INTERNAL_SDK)) // local build-compat: video metrics are API_UNAVAILABLE(macos) in the public SDK
+     return std::nullopt;
+ #else
+ ALLOW_NEW_API_WITHOUT_GUARDS_BEGIN
