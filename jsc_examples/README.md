@@ -8,6 +8,10 @@ it, that make the engine show its work.
 | `tiers.js` | `$JSC --useConcurrentJIT=false --reportCompileTimes=true tiers.js` | One function climbing the Baseline, DFG and FTL tiers, then recompiled after new types arrive |
 | `tiers.js` | `$JSC --useConcurrentJIT=false --printEachOSRExit=true tiers.js` | The OSR exit when a speculation fails |
 | `shapes.js` | `$JSC shapes.js` | Objects sharing, or not sharing, a Structure |
+| `bytecode.js` | `$JSC --dumpGeneratedBytecodes=true bytecode.js` | One function's bytecode and profiling slots |
+| `pipeline.js` | `$JSC --useConcurrentJIT=false --reportCompileTimes=true --printEachOSRExit=true pipeline.js` | Tier-ups to the FTL, then an OSR exit |
+| `wasm_tiers.js` | `$JSC --dumpGeneratedWasmBytecodes=true wasm_tiers.js` | A Wasm function's LLInt bytecode |
+| `wasm_tiers.js` | `$JSC --useConcurrentJIT=false --verboseOSR=true wasm_tiers.js` | Tier-up to BBQ, then OSR entry into OMG |
 
 `$JSC --options` lists every engine option with its default.
 
